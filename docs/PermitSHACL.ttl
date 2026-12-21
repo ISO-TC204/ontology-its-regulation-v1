@@ -15,6 +15,7 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX vann: <http://purl.org/vocab/vann/>
 
 :PermitSHACL a owl:Ontology ;
+    dcterms:modified               "2026-12-21"^^xsd:date ;
     dcterms:title "SHACL constraints for the Permit pattern"@en ;
     skos:definition "Validation shapes for traffic regulation permit concepts."@en ;
     owl:imports <https://w3id.org/itsdata/core/v1/CoreSHACL> ;
