@@ -1,0 +1,383 @@
+BASE <https://w3id.org/itsdata/regulation/v1/>
+PREFIX : <https://w3id.org/itsdata/regulation/v1/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cdm1: <https://w3id.org/citydata/part1/v1/>
+PREFIX cdm2: <https://w3id.org/citydata/part2/v1/>
+PREFIX its-core: <https://w3id.org/itsdata/core/v1/>
+PREFIX its-communications: <https://w3id.org/itsdata/communications/v1/>
+PREFIX its-time: <https://w3id.org/itsdata/time/v1/>
+PREFIX its-location: <https://w3id.org/itsdata/location/v1/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+:TrafficRegulationSHACL a owl:Ontology ;
+    dcterms:modified               "2026-08-26"^^xsd:date ;
+    dcterms:title "SHACL constraints for the Traffic Regulation pattern"@en ;
+    skos:definition "Validation shapes for traffic regulation concepts."@en ;
+    owl:imports <https://w3id.org/itsdata/core/v1/CoreSHACL> ;
+    vann:preferredNamespacePrefix "its-regulation" ;
+    vann:preferredNamespaceUri    "https://w3id.org/itsdata/regulation/v1/" .
+
+# ================================================
+#                 Regulation Classes
+# ================================================
+
+:TrafficRegulationShape a sh:NodeShape ;
+    sh:targetClass :TrafficRegulation ;
+
+    sh:property [
+        sh:path :associatedTrafficControlDevice ;
+        sh:class :TrafficControlDevice;
+    ] ;
+
+    sh:property [
+        sh:path its-core:hasActivationStatus ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class its-core:ActivationStatusCode ;
+        skos:editorsNote "DATEX II indicates max 1 rather than exactly 1; the ontology proposes that the value always conceptually exists but realizations may omit in a message or database."@en ;
+    ] ;
+
+    sh:property [
+        sh:path :hasAssociatedRestriction ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :TrafficRegulation ;
+        skos:editorsNote "DATEX II does not have this concept, rather it embeds related restrictions as attributes (e.g., respectBicycle)."@en ;
+    ] ;
+
+    sh:property [
+        sh:path :hasCondition ;
+        sh:node its-core:MaxOneShape ;
+        skos:editorsNote "DATEX II indicates this is optional, but if we decide location or validity is required as a part of the TR, this should become exactly 1."@en ;
+        sh:class :Condition ;
+    ] ;
+
+    sh:property [
+        sh:path :hasPermitType ;
+        sh:class :PermitType ;
+    ] ;
+
+    sh:property [
+        sh:path :hasRegulationCategory ;
+        sh:node its-core:MinOneShape ;
+        sh:class :RegulationCategoryCode ;
+    ] ;
+    sh:property [
+        sh:path :requiresSupplementalData ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class :RequiredSupplementalData ;
+    ] ;
+    sh:property [
+        sh:path :hasTrustworthiness ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :Trustworthiness ;
+    ] ;
+    sh:property [
+        sh:path :hasEnforcementMethod ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class :EnforcementMethod ;
+        skos:editorsNote "PLACEHOLDER — needs review."@en ;
+    ] ;
+    sh:property [
+        sh:path :hasLegalStatusLevel ;
+        sh:node its-core:MinOneShape ;
+        sh:class :LegalStatusCode ;
+    ] ;
+    sh:property [
+        sh:path :hasInceptionDate ;
+        sh:node its-core:MaxOneShape ;
+        sh:datatype xsd:date;
+    ] ;
+    sh:property [
+        sh:path :hasTerminationDate ;
+        sh:node its-core:MaxOneShape ;
+        sh:datatype xsd:date;
+    ] ;
+    sh:property [
+        sh:path :isSuspect ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :SuspectStatusCode ;
+    ] ;
+
+    sh:property [
+        sh:path :discrepancyAdvice ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :DiscrepancyAdvice ;
+    ] ;
+
+    sh:property [
+        sh:path :hasDiscrepancy ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class :Discrepancy ;
+    ] ;
+
+    sh:property [
+        sh:path :translatedBy ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :TranslationResponsibility ;
+    ] ;
+
+    sh:property [
+        sh:path :verifiedBy ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :VerificationResponsibility ;
+    ] ;
+
+    sh:property [
+        sh:path :lastUpdated ;
+        sh:node its-core:MaxOneShape ;
+        sh:datatype xsd:date ;
+    ] ;
+
+    sh:property [
+        sh:path :endOfFreshness ;
+        sh:node its-core:MaxOneShape ;
+        sh:datatype xsd:dateTime ;
+    ] ;
+
+    sh:property [
+        sh:path :hasEntryStatus ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :ElectronicEntryStatusCode ;
+    ] ;
+
+    sh:property [
+        sh:path :hasPrecedence ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :RegulationPrecedence ;
+    ] ;
+
+    sh:property [
+        sh:path :hasPriority ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :DistributionPriorityCode ;
+    ] ;
+
+    sh:property [
+        sh:path :hasProvenance ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class :ProvenanceMaterial ;
+    ] .
+
+:TrafficRegulationOrderShape a sh:NodeShape ;
+    sh:targetClass :TrafficRegulationOrder ;
+
+    sh:property [
+        sh:path cdm1:hasDescription ;
+        sh:node its-core:MaxOneMultilingualShape ;
+    ] ;
+
+    sh:property [
+        sh:path cdm1:hasIdentifier ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:datatype xsd:string ;
+    ] ;
+
+    sh:property [
+        sh:path :hasLegalBasis ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :LegalBasis ;
+        skos:editorsNote "DATEX II indicates this is optional at the TRO and TR level. Does this really describe the TRO or just the regulation? Recommend deletion for TRO?"@en ;
+    ] ;
+
+    sh:property [
+        sh:path :implementedLocation ;
+        sh:node its-core:MaxOneShape ;
+        sh:class its-location:LocationReference ;
+        skos:editorsNote "DATEX II indicates this is optional and if not present, it must be defined for each traffic regulation. Does this really describe the TRO or just the regulation? Recommend deletion for TRO."@en ;
+    ] ;
+
+    sh:property [
+        sh:path :implementedValidity ;
+        sh:node its-core:MaxOneShape ;
+        sh:class its-time:Validity ;
+        skos:editorsNote "DATEX II indicates this is optional and if not present, it must be defined for each traffic regulation. Does this really describe the TRO or just the regulation? Recommend deletion for TRO."@en ;
+    ] ;
+
+    sh:property [
+        sh:path :locationByOrder ;
+        sh:node its-core:MaxOneShape ;
+        sh:class its-location:LocationReference ;
+        skos:editorsNote "DATEX II indicates this is optional and if not present, it must be defined for each traffic regulation. Does this really describe the TRO or just the regulation? Recommend deletion for TRO."@en ;
+    ] ;
+
+    sh:property [
+        sh:path :memberTrafficRegulation ;
+        sh:node its-core:MinOneShape ;
+        sh:class :TrafficRegulation ;
+        skos:editorsNote "What is the preferred naming convention for properties with multiples allowed? Should we use a singular or plural name?"@en ;
+    ] ;
+
+    sh:property [
+        sh:path :reasonCode ;
+        sh:class :ReasonCode ;
+    ] ;
+
+    sh:property [
+        sh:path :troStatus ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class :TroStatusCode ;
+    ] ;
+
+    sh:property [
+        sh:path :validityByOrder ;
+        sh:node its-core:MaxOneShape ;
+        sh:class its-time:Validity ;
+        skos:editorsNote "DATEX II indicates this is optional and if not present, it must be defined for each traffic regulation. Does this really describe the TRO or just the regulation? Recommend deletion for TRO."@en ;
+    ] .
+
+# ================================================
+#                 Other Classes
+# ================================================
+
+:RuleMakerRoleShape a sh:NodeShape ;
+    sh:targetClass :RuleMakerRole ;
+
+    sh:property [
+        sh:path :issuedTro ;
+        sh:class :TrafficRegulationOrder
+    ] ;
+
+    sh:property [
+        sh:path its-core:hasJurisdiction ;
+        sh:node its-core:MinOneShape ;
+        sh:class cdm2:JurisdictionalArea ;
+    ] ;
+
+    sh:property [
+        sh:path :regulatoryScope ;
+        sh:node its-core:MinOneShape ;
+        sh:class :RegulatoryScopeCode ;
+    ] .
+
+:RequiredSupplementalDataShape a sh:NodeShape ;
+    sh:targetClass :RequiredSupplementalData ;
+
+    sh:property [
+        sh:path :hasSupplementalDataType ;
+        sh:node its-core:MinOneShape ;
+        sh:class :SupplementalDataTypeCode ;
+    ] ;
+    sh:property [
+        sh:path :hasSupplementalDataSource ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class its-communications:TrustedCyberLocation ;
+    ] .
+
+:TrustworthinessShape a sh:NodeShape ;
+    sh:targetClass :Trustworthiness ;
+
+    sh:property [
+        sh:path :hasOverallTrustworthiness ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class :TrustworthinessCode ;
+    ] .
+
+:DiscrepancyShape a sh:NodeShape ;
+    sh:targetClass :Discrepancy ;
+
+    sh:property [
+        sh:path :discrepancyType ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class :DiscrepancyTypeCode ;
+    ] ;
+
+    sh:property [
+        sh:path cdm1:hasDescription ;
+        sh:node its-core:MaxOneMultilingualShape ;
+    ] .
+
+:DiscrepancyAdviceShape a sh:NodeShape ;
+    sh:targetClass :DiscrepancyAdvice ;
+
+    sh:property [
+        sh:path :discrepancyAdviceCode ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :DiscrepancyAdviceCode ;
+    ] ;
+
+    sh:property [
+        sh:path :discrepancyAdviceText ;
+        sh:node its-core:MaxOneMultilingualShape ;
+        sh:datatype rdf:langString ;
+    ] .
+
+:RegulationPrecedenceShape a sh:NodeShape ;
+    sh:targetClass :RegulationPrecedence ;
+
+    sh:property [
+        sh:path :precedenceCode ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :PrecedenceCode ;
+    ] ;
+
+    sh:property [
+        sh:path :precedenceText ;
+        sh:node its-core:MaxOneMultilingualShape ;
+        sh:datatype rdf:langString ;
+    ] .
+
+:ProvenanceMaterialShape a sh:NodeShape ;
+    sh:targetClass :ProvenanceMaterial ;
+
+    sh:property [
+        sh:path cdm1:hasDescription ;
+        sh:node its-core:MaxOneMultilingualShape ;
+    ] ;
+
+    sh:property [
+        sh:path cdm1:hasIdentifier ;
+        sh:node its-core:MaxOneShape ;
+        sh:datatype xsd:string ;
+    ] .
+
+:TranslationResponsibilityShape a sh:NodeShape ;
+    sh:targetClass :TranslationResponsibility ;
+
+    sh:property [
+        sh:path :responsibleIndividual ;
+        sh:node its-core:MaxOneShape ;
+        sh:class cdm2:Person ;
+    ] ;
+
+    sh:property [
+        sh:path :responsibleOrganization ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class cdm2:Organization ;
+    ] ;
+
+    sh:property [
+        sh:path :organizationType ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class :ResponsibleOrganizationTypeCode ;
+    ] .
+
+:VerificationResponsibilityShape a sh:NodeShape ;
+    sh:targetClass :VerificationResponsibility ;
+
+    sh:property [
+        sh:path :responsibleIndividual ;
+        sh:node its-core:MaxOneShape ;
+        sh:class cdm2:Person ;
+    ] ;
+
+    sh:property [
+        sh:path :responsibleOrganization ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class cdm2:Organization ;
+    ] ;
+
+    sh:property [
+        sh:path :organizationType ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :ResponsibleOrganizationTypeCode ;
+    ] ;
+
+    sh:property [
+        sh:path :verificationMethod ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class :VerificationMethodCode ;
+    ] .

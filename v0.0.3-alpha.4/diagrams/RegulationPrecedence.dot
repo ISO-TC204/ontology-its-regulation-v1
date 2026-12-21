@@ -1,0 +1,26 @@
+// Diagram for RegulationPrecedence
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=11]
+	{
+		rank=source
+		RegulationThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">RegulationThing</TD></TR></TABLE>> URL="../RegulationThing" margin=0]
+	}
+	RegulationPrecedence [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">RegulationPrecedence</TD></TR><TR><TD ALIGN="LEFT">precedenceText : rdf:langString [0..*]¹</TD></TR></TABLE>> URL="../RegulationPrecedence" margin=0]
+	{
+		rank=max
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+		PrecedenceCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">PrecedenceCode</TD></TR></TABLE>> URL="../PrecedenceCode" margin=0]
+	}
+	RegulationPrecedence -> RegulationThing [arrowhead=onormal style=solid]
+	RegulationPrecedence -> Invis [style=invis]
+	Invis -> PrecedenceCode [style=invis]
+	PrecedenceCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">PrecedenceCode</TD></TR></TABLE>> URL="../PrecedenceCode" margin=0]
+	RegulationPrecedence -> PrecedenceCode [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">precedenceCode</TD></TR><TR><TD ALIGN="CENTER">0..1</TD></TR></TABLE>> arrowhead=normal style=solid]
+	RegulationPrecedence_uniqueLang_note [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD ALIGN="LEFT"><I>¹ Limited to one rdf:langString value per language</I></TD></TR></TABLE>> margin=0]
+	PrecedenceCode -> RegulationPrecedence_uniqueLang_note [style=invis]
+}

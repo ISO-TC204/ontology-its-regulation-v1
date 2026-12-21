@@ -1,0 +1,32 @@
+// Diagram for TranslationResponsibility
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=11]
+	{
+		rank=source
+		RegulationThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">RegulationThing</TD></TR></TABLE>> URL="../RegulationThing" margin=0]
+	}
+	TranslationResponsibility [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">TranslationResponsibility</TD></TR></TABLE>> URL="../TranslationResponsibility" margin=0]
+	{
+		rank=max
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+		cdm2_Organization [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">cdm2:Organization</TD></TR></TABLE>> URL="https://w3id.org/citydata/part2/v1/Organization" margin=0]
+		cdm2_Person [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">cdm2:Person</TD></TR></TABLE>> URL="https://w3id.org/citydata/part2/v1/Person" margin=0]
+		ResponsibleOrganizationTypeCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">ResponsibleOrganizationTypeCode</TD></TR></TABLE>> URL="../ResponsibleOrganizationTypeCode" margin=0]
+	}
+	TranslationResponsibility -> RegulationThing [arrowhead=onormal style=solid]
+	TranslationResponsibility -> Invis [style=invis]
+	Invis -> cdm2_Organization [style=invis]
+	cdm2_Organization -> cdm2_Person [style=invis]
+	cdm2_Person -> ResponsibleOrganizationTypeCode [style=invis]
+	cdm2_Person [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">cdm2:Person</TD></TR></TABLE>> URL="https://w3id.org/citydata/part2/v1/Person" margin=0]
+	TranslationResponsibility -> cdm2_Person [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">responsibleIndividual</TD></TR><TR><TD ALIGN="CENTER">0..1</TD></TR></TABLE>> arrowhead=normal style=solid]
+	cdm2_Organization [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">cdm2:Organization</TD></TR></TABLE>> URL="https://w3id.org/citydata/part2/v1/Organization" margin=0]
+	TranslationResponsibility -> cdm2_Organization [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">responsibleOrganization</TD></TR><TR><TD ALIGN="CENTER">1</TD></TR></TABLE>> arrowhead=normal style=solid]
+	ResponsibleOrganizationTypeCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">ResponsibleOrganizationTypeCode</TD></TR></TABLE>> URL="../ResponsibleOrganizationTypeCode" margin=0]
+	TranslationResponsibility -> ResponsibleOrganizationTypeCode [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">organizationType</TD></TR><TR><TD ALIGN="CENTER">1</TD></TR></TABLE>> arrowhead=normal style=solid]
+}

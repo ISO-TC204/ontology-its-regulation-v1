@@ -1,0 +1,48 @@
+@prefix : <https://w3id.org/itsdata/regulation/v1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix cdm2: <https://w3id.org/citydata/part2/v1/> .
+@prefix its-core: <https://w3id.org/itsdata/core/v1/> .
+
+:FacilityJurisdictionSHACL
+    rdf:type                      owl:Ontology ;
+    dcterms:creator               "Kenneth Vaughn" ;
+    dcterms:license               <http://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified              "2026-11-20T22:30:00Z"^^xsd:dateTime ;
+    dcterms:title                 "Facility–Jurisdiction SHACL Constraints"@en ;
+    its-core:draft                true ;
+    owl:imports                   :FacilityJurisdictionPattern ;
+    owl:imports                   <https://w3id.org/itsdata/core/v1/CoreSHACL> ;
+    skos:definition               "SHACL shapes for the Facility–Jurisdiction pattern."@en ;
+    vann:preferredNamespacePrefix "its-regulation" ;
+    vann:preferredNamespaceUri    "https://w3id.org/itsdata/regulation/v1/" .
+
+:FacilityJurisdictionShape a sh:NodeShape ;
+    sh:targetClass cdm2:Facility ;
+    sh:property [
+        sh:path its-core:hasJurisdiction ;
+        sh:node its-core:MinOneShape ;
+        sh:class cdm2:JurisdictionalArea ;
+    ] .
+
+:JurisdictionalAreaRuleMakerShape a sh:NodeShape ;
+    sh:targetClass cdm2:JurisdictionalArea ;
+    sh:property [
+        sh:path :hasRuleMaker ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class :RuleMakerRole ;
+    ] .
+
+:RuleMakerRoleJurisdictionShape a sh:NodeShape ;
+    sh:targetClass :RuleMakerRole ;
+    sh:property [
+        sh:path its-core:hasJurisdiction ;
+        sh:node its-core:MinOneShape ;
+        sh:class cdm2:JurisdictionalArea ;
+    ] .
