@@ -34,12 +34,34 @@
 #                 Code Classes
 # ================================================
 
-:ActivationStatusCode
+:DiscrepancyAdviceCode
     rdf:type        owl:Class ;
     rdfs:subClassOf :RegulationThing ;
     rdfs:subClassOf its-core:Code ;
-    skos:definition "A code indicating the activation status of an object"@en ;
-    skos:example    "active, beingSetUp, beingShutDown, inactive, scheduled"@en .
+    skos:definition "A code advising a receiver how to behave when a known discrepancy exists for a traffic regulation."@en ;
+    skos:example    "obeyAsIfPresent (e.g., stop anyway when a stop sign is knocked down), ignoreUntilCorrected (e.g., ignore the electronic record when a stop sign was mislocated)"@en .
+
+:DiscrepancyTypeCode
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    rdfs:subClassOf its-core:Code ;
+    skos:definition "A code indicating the type of discrepancy reported for a traffic regulation or its associated traffic control device."@en ;
+    skos:example    "signNotObserved, signMislocated, signDamaged, contentMismatch"@en .
+
+:DistributionPriorityCode
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    rdfs:subClassOf its-core:Code ;
+    skos:definition "A code indicating the importance of distributing a traffic regulation to users when it is relevant."@en ;
+    skos:example    "critical, high, normal, low"@en ;
+    skos:note       "Used when bandwidth constrains how quickly regulations can be distributed, so that systems can send regulations in priority order."@en .
+
+:ElectronicEntryStatusCode
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    rdfs:subClassOf its-core:Code ;
+    skos:definition "A code indicating the status of the electronic entry for a traffic regulation."@en ;
+    skos:example    "approved, verified, implemented"@en .
 
 :RegulationContextCode
     rdf:type        owl:Class ;
@@ -54,6 +76,14 @@
     rdfs:subClassOf its-core:Code ;
     skos:definition "A code indicating the type of regulation that is associated with a fee schedule."@en ;
     skos:example    "StandingOrParkingControl (for fees)"@en .
+
+:PrecedenceCode
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    rdfs:subClassOf its-core:Code ;
+    skos:definition "A code indicating how a traffic regulation overrules other rules or constrains rules issued by lower-level jurisdictions."@en ;
+    skos:example    "absoluteCeiling (no higher values allowed, lower values may be applied); absoluteFloor (no lower values allowed); defaultAllowOverride (higher or lower values may be applied based on engineering studies); overrules all other information other than absolute limits; overrules all other information other than absolute limits and emergency regulations; overrules all other information other than absolute limits, emergency regulations, and temporary regulations (overrules permanent posted regulations); applies if no conflicting regulations are in effect; informational only; etc."@en .
+
 
 :ReasonCode
     rdf:type        owl:Class ;
@@ -85,6 +115,13 @@
     rdfs:subClassOf cdm2:Code ;
     skos:definition "A code indicating the regulatory scope of a rule maker role."@en ;
     skos:example    "general traffic regulations, parking regulations, commercial vehicle regulations, special event regulations"@en .
+
+:ResponsibleOrganizationTypeCode
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    rdfs:subClassOf its-core:Code ;
+    skos:definition "A code indicating the type of organization involved in translating or verifying an electronic traffic regulation."@en ;
+    skos:example    "regulator, consultant, thirdParty"@en .
 
 :RestrictionCode
     rdf:type        owl:Class ;
@@ -120,6 +157,13 @@
     skos:definition "A code indicating the lifecycle status of a traffic regulation order"@en ;
     skos:example    "madeAndImplemented, madeAndPartiallyImplemented, madeAndNotImplemented"@en .
 
+:VerificationMethodCode
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    rdfs:subClassOf its-core:Code ;
+    skos:definition "A code indicating the type of verification performed on an electronic traffic regulation."@en ;
+    skos:example    "siteVisit, visualStreetRecord, hdMap"@en .
+
 :TrustworthinessCode
     rdf:type        owl:Class ;
     rdfs:subClassOf :RegulationThing ;
@@ -133,6 +177,24 @@
     skos:definition "The trustworthiness of the supplemental data source."@en ;
     skos:note       "Trustworthiness can be defined by a summary code or through a set of detailed attributes, such as the type of data source, the verification method used, provenance, and whether any discrepancy reports are outstanding."@en ;
     skos:editorialNote    "The trustworthiness of the supplemental data source is not part of the DATEX-II model."@en .
+
+:Discrepancy
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    skos:definition "A reported discrepancy related to a traffic regulation or its electronic record."@en ;
+    skos:example    "A stop sign that is not observed at the location indicated by the electronic record."@en .
+
+:DiscrepancyAdvice
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    skos:definition "Advice to a receiver on how to behave when there is a known discrepancy related to the electronic record of a traffic regulation."@en ;
+    skos:note       "May include a code, free text, or both. For example, if a stop sign has been knocked down, the advice might be to stop anyway; if a missing stop sign was mislocated, the advice might be to ignore the electronic record until corrected."@en .
+
+:RegulationPrecedence
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    skos:definition "A statement of whether and how a traffic regulation overrules other rules or places limits on rules issued by lower-level jurisdictions."@en ;
+    skos:note       "May include a code, free text, or both. For example, a national speed limit may disallow higher limits while still allowing lower limits; a default rural speed limit may allow higher or lower limits based on engineering studies."@en .
 
 :SuspectStatusCode
     rdf:type           owl:Class ;
@@ -296,6 +358,22 @@
     skos:definition "A schedule of fees associated with a traffic regulation."@en ;
     skos:editorsNote "PLACEHOLDER — needs review; structure and alignment with DATEX-II fee concepts are not yet finalized."@en .
 
+:ProvenanceMaterial
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    skos:definition "Source material used by a translator when creating the electronic record of a traffic regulation."@en ;
+    skos:example    "signed traffic regulation order, annotated map, photograph of posted signage, GIS layer extract"@en .
+
+:TranslationResponsibility
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    skos:definition "The individual and organization responsible for translating a legal traffic regulation into an electronic record."@en .
+
+:VerificationResponsibility
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    skos:definition "The individual and organization responsible for verifying an electronic traffic regulation, including the verification method used."@en .
+
 # ================================================
 #                 Object properties
 # ================================================
@@ -314,14 +392,27 @@
     schema:rangeIncludes         :TrafficRegulation ;
     skos:definition    "A traffic regulation that authorizes the instance of the traffic control device."@en .
 
-:hasActivationStatus
+:discrepancyAdvice
     rdf:type           owl:ObjectProperty ;
     rdfs:subPropertyOf :RegulationObjectProperty ;
     schema:domainIncludes        :TrafficRegulation ;
-    schema:rangeIncludes         :ActivationStatusCode ;
-    skos:definition    "A code indicating the activation status of the traffic regulation."@en ;
-    rdfs:seeAlso "DATEX II TrafficRegulation.status"@en ;
-    skos:editorsNote "DATEX II indicates max 1 rather than exactly 1; the ontology proposes that the value always conceptually exists but realizations may omit in a message or database."@en .
+    schema:rangeIncludes         :DiscrepancyAdvice ;
+    skos:definition    "Optional advice on how a receiver should behave when there is a known discrepancy related to the traffic regulation."@en .
+
+:discrepancyAdviceCode
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :DiscrepancyAdvice ;
+    schema:rangeIncludes         :DiscrepancyAdviceCode ;
+    skos:definition    "A coded form of discrepancy advice."@en .
+
+:discrepancyType
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :Discrepancy ;
+    schema:rangeIncludes         :DiscrepancyTypeCode ;
+    skos:definition    "The type of discrepancy that has been identified."@en ;
+    skos:example       "signNotObserved"@en .
 
 :hasAssociatedRestriction
     rdf:type           owl:ObjectProperty ;
@@ -337,6 +428,13 @@
     rdfs:subPropertyOf :RegulationObjectProperty ;
     skos:definition    "A context associated with the traffic regulation."@en .
 
+:hasDiscrepancy
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :TrafficRegulation ;
+    schema:rangeIncludes         :Discrepancy ;
+    skos:definition    "A discrepancy associated with the traffic regulation or its electronic record."@en .
+
 :hasEnforcementMethod
     rdf:type           owl:ObjectProperty ;
     schema:domainIncludes        :TrafficRegulation ;
@@ -345,6 +443,14 @@
     skos:definition    "An enforcement method associated with the traffic regulation."@en ;
     skos:editorsNote "PLACEHOLDER — needs review; cardinality and relationship to EnforcementPattern details are not yet finalized."@en .
 
+:hasEntryStatus
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :TrafficRegulation ;
+    schema:rangeIncludes         :ElectronicEntryStatusCode ;
+    skos:definition    "A code indicating the status of the electronic entry for the traffic regulation."@en ;
+    skos:example       "approved, verified, implemented"@en .
+
 :hasFeeSchedule
     rdf:type           owl:ObjectProperty ;
     schema:domainIncludes        :TrafficRegulation ;
@@ -352,19 +458,12 @@
     rdfs:subPropertyOf :RegulationObjectProperty ;
     skos:definition    "A fee schedule associated with the traffic regulation."@en .
 
-:hasLegalStatus
+:hasLegalStatusLevel
     rdf:type           owl:ObjectProperty ;
     schema:domainIncludes        :TrafficRegulation ;
     schema:rangeIncludes         :LegalStatusCode ;
     rdfs:subPropertyOf :RegulationObjectProperty ;
     skos:definition    "A legal status associated with the traffic regulation."@en .
-
-:hasThreshold
-    rdf:type           owl:ObjectProperty ;
-    schema:domainIncludes        :TrafficRegulation ;
-    schema:rangeIncludes         i72:Measure ;
-    rdfs:subPropertyOf :RegulationObjectProperty ;
-    skos:definition    "A threshold associated with the traffic regulation."@en .
 
 :hasPermitType
     rdf:type           owl:ObjectProperty ;
@@ -374,6 +473,28 @@
     skos:definition    "A type of permit associated with the traffic regulation."@en ;
     rdfs:seeAlso "DATEX II TrafficRegulation.permitInformation"@en ;
     skos:editorsNote "It is unclear if this is needed; it seems as if the PermitCondition addresses permits in a more complete way."@en .
+
+:hasPrecedence
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :TrafficRegulation ;
+    schema:rangeIncludes         :RegulationPrecedence ;
+    skos:definition    "Indicates whether this regulation overrules other rules or places limits on rules issued by lower-level jurisdictions."@en .
+
+:hasPriority
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :TrafficRegulation ;
+    schema:rangeIncludes         :DistributionPriorityCode ;
+    skos:definition    "A code indicating the importance of distributing this regulation when it is relevant to users."@en ;
+    skos:note          "When bandwidth constrains distribution speed, systems can use this to send regulations in priority order."@en .
+
+:hasProvenance
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :TrafficRegulation ;
+    schema:rangeIncludes         :ProvenanceMaterial ;
+    skos:definition    "Source material used by the translator to enter the electronic record of the traffic regulation."@en .
 
 :hasRegulation
     rdf:type           owl:ObjectProperty ;
@@ -412,6 +533,13 @@
     rdfs:subPropertyOf :RegulationObjectProperty ;
     skos:definition    "The type of supplemental data required to interpret the current applicability of a regulation."@en .
 
+:hasThreshold
+    rdf:type           owl:ObjectProperty ;
+    schema:domainIncludes        :TrafficRegulation ;
+    schema:rangeIncludes         i72:Measure ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    skos:definition    "A threshold associated with the traffic regulation."@en .
+
 :issuedTro
     dcterms:description "A traffic regulation order issued by the entity."@en ;
     rdf:type            owl:ObjectProperty ;
@@ -425,13 +553,28 @@
     schema:rangeIncludes         :SuspectStatusCode ;
     skos:definition    "A code indicating if the traffic regulation is suspect."@en ;
     skos:note          "A suspect regulation is a regulation that is not yet fully implemented or is not yet in effect."@en .
-    
+
 :memberTrafficRegulation
     rdf:type           owl:ObjectProperty ;
     schema:domainIncludes        :TrafficRegulationOrder ;
     schema:rangeIncludes         :TrafficRegulation ;
     rdfs:subPropertyOf :RegulationObjectProperty ;
     skos:definition    "A traffic regulation enacted by the traffic regulation order."@en .
+
+:organizationType
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :TranslationResponsibility , :VerificationResponsibility ;
+    schema:rangeIncludes         :ResponsibleOrganizationTypeCode ;
+    skos:definition    "The type of organization involved in translation or verification of the electronic traffic regulation."@en ;
+    skos:example       "regulator, consultant, thirdParty"@en .
+
+:precedenceCode
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :RegulationPrecedence ;
+    schema:rangeIncludes         :PrecedenceCode ;
+    skos:definition    "A coded form of regulation precedence relative to other rules or lower-level jurisdictions."@en .
 
 :reasonCode
     dcterms:description "A reason justifying the existence of the instance of the traffic regulation order"@en ;
@@ -452,6 +595,27 @@
     rdfs:subPropertyOf :RegulationObjectProperty ;
     skos:definition    "Supplemental data that a METR user system needs to determine the current applicability of the traffic regulation."@en .
 
+:responsibleIndividual
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :TranslationResponsibility , :VerificationResponsibility ;
+    schema:rangeIncludes         cdm2:Person ;
+    skos:definition    "The individual responsible for the translation or verification activity."@en .
+
+:responsibleOrganization
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :TranslationResponsibility , :VerificationResponsibility ;
+    schema:rangeIncludes         cdm2:Organization ;
+    skos:definition    "The organization responsible for the translation or verification activity."@en .
+
+:translatedBy
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :TrafficRegulation ;
+    schema:rangeIncludes         :TranslationResponsibility ;
+    skos:definition    "The individual and organization that translated the legal regulation into the electronic record."@en .
+
 :troStatus
     dcterms:description "The current lifecycle status of the instance of the containing class"@en ;
     rdf:type            owl:ObjectProperty ;
@@ -459,6 +623,36 @@
     schema:rangeIncludes          :TroStatusCode ;
     rdfs:subPropertyOf  :RegulationObjectProperty ;
     rdfs:seeAlso        "DATEX-II TrafficRegulationOrder.status" .
+
+:verificationMethod
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :VerificationResponsibility ;
+    schema:rangeIncludes         :VerificationMethodCode ;
+    skos:definition    "The type of verification performed on the electronic traffic regulation."@en ;
+    skos:example       "siteVisit, visualStreetRecord, hdMap"@en .
+
+:verifiedBy
+    rdf:type           owl:ObjectProperty ;
+    rdfs:subPropertyOf :RegulationObjectProperty ;
+    schema:domainIncludes        :TrafficRegulation ;
+    schema:rangeIncludes         :VerificationResponsibility ;
+    skos:definition    "The individual and organization responsible for verifying the electronic traffic regulation, including the type of verification performed."@en .
+
+:discrepancyAdviceText
+    rdf:type           owl:DatatypeProperty ;
+    rdfs:subPropertyOf :RegulationDataProperty ;
+    schema:domainIncludes        :DiscrepancyAdvice ;
+    schema:rangeIncludes         rdf:langString ;
+    skos:definition    "A textual form of discrepancy advice."@en .
+
+:endOfFreshness
+    rdf:type           owl:DatatypeProperty ;
+    rdfs:subPropertyOf :RegulationDataProperty ;
+    schema:domainIncludes        :TrafficRegulation ;
+    schema:rangeIncludes         xsd:dateTime ;
+    skos:definition    "The date and time at which the electronic record is no longer considered valid unless refreshed from an authoritative source."@en ;
+    skos:note          "On the regulation system this may be unbounded; downstream systems use this value to know when a consistency check is required."@en .
 
 :hasInceptionDate
     rdf:type           owl:DatatypeProperty ;
@@ -483,3 +677,17 @@
     schema:rangeIncludes         rdf:langString ;
     rdfs:subPropertyOf :RegulationDataProperty ;
     skos:definition    "A textual restriction associated with the traffic regulation."@en .
+
+:lastUpdated
+    rdf:type           owl:DatatypeProperty ;
+    rdfs:subPropertyOf :RegulationDataProperty ;
+    schema:domainIncludes        :TrafficRegulation ;
+    schema:rangeIncludes         xsd:date ;
+    skos:definition    "The date on which the last update to the traffic regulation was made."@en .
+
+:precedenceText
+    rdf:type           owl:DatatypeProperty ;
+    rdfs:subPropertyOf :RegulationDataProperty ;
+    schema:domainIncludes        :RegulationPrecedence ;
+    schema:rangeIncludes         rdf:langString ;
+    skos:definition    "A textual description of how the regulation overrules other rules or constrains lower-level jurisdictions."@en .

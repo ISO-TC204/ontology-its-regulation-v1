@@ -34,5 +34,6 @@ An enforcement method associated with the traffic regulation.
 
 | Property | Value |
 |----------|-------|
+| ReqView ID | its-regulation-187 |
 | [skos:editorsNote](https://w3id.org/citydata/imported/skos/editorsNote) | PLACEHOLDER — needs review; cardinality and relationship to EnforcementPattern details are not yet finalized. |
 

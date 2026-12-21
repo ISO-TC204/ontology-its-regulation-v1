@@ -30,3 +30,9 @@ Supplemental data that a METR user system needs to determine the current applica
 |-------|
 | [TrafficRegulation](../classes/TrafficRegulation.md) |
 
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-regulation-191 |
+

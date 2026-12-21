@@ -68,5 +68,6 @@ A schedule of fees associated with a traffic regulation.
 
 | Property | Value |
 |----------|-------|
+| ReqView ID | its-regulation-184 |
 | [skos:editorsNote](https://w3id.org/citydata/imported/skos/editorsNote) | PLACEHOLDER — needs review; structure and alignment with DATEX-II fee concepts are not yet finalized. |
 

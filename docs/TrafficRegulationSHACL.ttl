@@ -37,6 +37,7 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
         sh:path its-core:hasActivationStatus ;
         sh:node its-core:ExactlyOneShape ;
         sh:class its-core:ActivationStatusCode ;
+        skos:editorsNote "DATEX II indicates max 1 rather than exactly 1; the ontology proposes that the value always conceptually exists but realizations may omit in a message or database."@en ;
     ] ;
 
     sh:property [
@@ -80,7 +81,7 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
         skos:editorsNote "PLACEHOLDER — needs review."@en ;
     ] ;
     sh:property [
-        sh:path :hasLegalStatus ;
+        sh:path :hasLegalStatusLevel ;
         sh:node its-core:MinOneShape ;
         sh:class :LegalStatusCode ;
     ] ;
@@ -98,6 +99,66 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
         sh:path :isSuspect ;
         sh:node its-core:MaxOneShape ;
         sh:class :SuspectStatusCode ;
+    ] ;
+
+    sh:property [
+        sh:path :discrepancyAdvice ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :DiscrepancyAdvice ;
+    ] ;
+
+    sh:property [
+        sh:path :hasDiscrepancy ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class :Discrepancy ;
+    ] ;
+
+    sh:property [
+        sh:path :translatedBy ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :TranslationResponsibility ;
+    ] ;
+
+    sh:property [
+        sh:path :verifiedBy ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :VerificationResponsibility ;
+    ] ;
+
+    sh:property [
+        sh:path :lastUpdated ;
+        sh:node its-core:MaxOneShape ;
+        sh:datatype xsd:date ;
+    ] ;
+
+    sh:property [
+        sh:path :endOfFreshness ;
+        sh:node its-core:MaxOneShape ;
+        sh:datatype xsd:dateTime ;
+    ] ;
+
+    sh:property [
+        sh:path :hasEntryStatus ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :ElectronicEntryStatusCode ;
+    ] ;
+
+    sh:property [
+        sh:path :hasPrecedence ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :RegulationPrecedence ;
+    ] ;
+
+    sh:property [
+        sh:path :hasPriority ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :DistributionPriorityCode ;
+    ] ;
+
+    sh:property [
+        sh:path :hasProvenance ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class :ProvenanceMaterial ;
     ] .
 
 :TrafficRegulationOrderShape a sh:NodeShape ;
@@ -180,7 +241,7 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
     ] ;
 
     sh:property [
-        sh:path its-core:jurisdiction ;
+        sh:path its-core:hasJurisdiction ;
         sh:node its-core:MinOneShape ;
         sh:class cdm2:JurisdictionalArea ;
     ] ;
@@ -205,11 +266,117 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
         sh:class its-communications:TrustedCyberLocation ;
     ] .
 
-    :TrustworthinessShape a sh:NodeShape ;
+:TrustworthinessShape a sh:NodeShape ;
     sh:targetClass :Trustworthiness ;
 
     sh:property [
         sh:path :hasOverallTrustworthiness ;
         sh:node its-core:UnlimitedShape ;
         sh:class :TrustworthinessCode ;
+    ] .
+
+:DiscrepancyShape a sh:NodeShape ;
+    sh:targetClass :Discrepancy ;
+
+    sh:property [
+        sh:path :discrepancyType ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class :DiscrepancyTypeCode ;
+    ] ;
+
+    sh:property [
+        sh:path cdm1:hasDescription ;
+        sh:node its-core:MaxOneMultilingualShape ;
+    ] .
+
+:DiscrepancyAdviceShape a sh:NodeShape ;
+    sh:targetClass :DiscrepancyAdvice ;
+
+    sh:property [
+        sh:path :discrepancyAdviceCode ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :DiscrepancyAdviceCode ;
+    ] ;
+
+    sh:property [
+        sh:path :discrepancyAdviceText ;
+        sh:node its-core:MaxOneMultilingualShape ;
+        sh:datatype rdf:langString ;
+    ] .
+
+:RegulationPrecedenceShape a sh:NodeShape ;
+    sh:targetClass :RegulationPrecedence ;
+
+    sh:property [
+        sh:path :precedenceCode ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :PrecedenceCode ;
+    ] ;
+
+    sh:property [
+        sh:path :precedenceText ;
+        sh:node its-core:MaxOneMultilingualShape ;
+        sh:datatype rdf:langString ;
+    ] .
+
+:ProvenanceMaterialShape a sh:NodeShape ;
+    sh:targetClass :ProvenanceMaterial ;
+
+    sh:property [
+        sh:path cdm1:hasDescription ;
+        sh:node its-core:MaxOneMultilingualShape ;
+    ] ;
+
+    sh:property [
+        sh:path cdm1:hasIdentifier ;
+        sh:node its-core:MaxOneShape ;
+        sh:datatype xsd:string ;
+    ] .
+
+:TranslationResponsibilityShape a sh:NodeShape ;
+    sh:targetClass :TranslationResponsibility ;
+
+    sh:property [
+        sh:path :responsibleIndividual ;
+        sh:node its-core:MaxOneShape ;
+        sh:class cdm2:Person ;
+    ] ;
+
+    sh:property [
+        sh:path :responsibleOrganization ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class cdm2:Organization ;
+    ] ;
+
+    sh:property [
+        sh:path :organizationType ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class :ResponsibleOrganizationTypeCode ;
+    ] .
+
+:VerificationResponsibilityShape a sh:NodeShape ;
+    sh:targetClass :VerificationResponsibility ;
+
+    sh:property [
+        sh:path :responsibleIndividual ;
+        sh:node its-core:MaxOneShape ;
+        sh:class cdm2:Person ;
+    ] ;
+
+    sh:property [
+        sh:path :responsibleOrganization ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class cdm2:Organization ;
+    ] ;
+
+    sh:property [
+        sh:path :organizationType ;
+        sh:node its-core:MaxOneShape ;
+        sh:class :ResponsibleOrganizationTypeCode ;
+    ] ;
+
+    sh:property [
+        sh:path :verificationMethod ;
+        sh:node its-core:ExactlyOneShape ;
+        sh:class :VerificationMethodCode ;
     ] .

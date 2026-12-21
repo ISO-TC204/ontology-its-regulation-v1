@@ -29,6 +29,7 @@ This pattern consists of the following classes:
 - [Measurable Condition](MeasurableCondition.md)
 - [Measurable Condition Code](MeasurableConditionCode.md)
 - [Permit Required Condition](PermitRequiredCondition.md)
+- [Presentation Authority Level Code](PresentationAuthorityLevelCode.md)
 - [Road Type Code](RoadTypeCode.md)
 - [Standing Or Parking Category Code](StandingOrParkingCategoryCode.md)
 - [Time Validity Condition](TimeValidityCondition.md)

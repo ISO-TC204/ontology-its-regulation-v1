@@ -68,5 +68,6 @@ A fee associated with a permit application or permit type.
 
 | Property | Value |
 |----------|-------|
+| ReqView ID | its-regulation-185 |
 | [skos:editorsNote](https://w3id.org/citydata/imported/skos/editorsNote) | PLACEHOLDER — needs review; fee structure and relationship to FeeSchedule are not yet finalized. |
 

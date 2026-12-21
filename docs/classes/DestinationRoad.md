@@ -64,3 +64,9 @@ A road indicated as a destination on a road sign.
 |----------|------------|
 | subClassOf | [RegulationThing](RegulationThing.md) |
 
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-regulation-181 |
+

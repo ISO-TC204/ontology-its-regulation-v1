@@ -227,6 +227,14 @@
     rdfs:subClassOf its-core:Code ;
     skos:definition "A code that indicates the legal status of a traffic regulation."@en ;
     skos:example "primary offence (can be enforced as sole offence), secondary offence (can be enforced if another offence is enforceable), private (can be enforced by the private owner of the facility or in the case of a collision), etc."@en .
+
+:PresentationAuthorityLevelCode
+    rdf:type        owl:Class ;
+    rdfs:subClassOf :RegulationThing ;
+    rdfs:subClassOf its-core:Code ;
+    skos:definition "A code that indicates the authority level of the presentation of the traffic regulation."@en ;
+    skos:example "primary (enforceable and overrules physical signage), secondary (enforceable but does not overrule physical signage), informational (not legally enforceable or legal evidence), etc."@en .
+
 # ================================================
 #                 Object properties
 # ================================================

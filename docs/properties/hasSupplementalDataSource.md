@@ -30,3 +30,9 @@ A trusted source from which the required supplemental data can be obtained.
 |-------|
 | [RequiredSupplementalData](../classes/RequiredSupplementalData.md) |
 
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-regulation-189 |
+

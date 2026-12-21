@@ -63,7 +63,6 @@ A class to organize all classes defined in the Traffic Regulation topic area of 
 | Class | Description |
 |-------|-------------|
 | [Access Control Device](AccessControlDevice.md) | A device that is used to control access to a specific area, such as a gate or barrier. |
-| [Activation Status Code](ActivationStatusCode.md) | A code indicating the activation status of an object |
 | [Channelization Device](ChannelizationDevice.md) | A device that is used to guide or direct traffic, such as a curb or a series of cones, barrels, or barricades. |
 | [Coded Pair Regulation](CodedPairRegulation.md) | A restriction defined by a code. |
 | [Coded Regulation](CodedRegulation.md) | A restriction defined by a code. |
@@ -73,6 +72,12 @@ A class to organize all classes defined in the Traffic Regulation topic area of 
 | [Condition Set](ConditionSet.md) | A composite condition that consists of two or more Conditions combined by a logical operator; the set must evaluate to true for the associated regulation(s) to currently apply. |
 | [Destination Place](DestinationPlace.md) | A place indicated as a destination on a road sign. |
 | [Destination Road](DestinationRoad.md) | A road indicated as a destination on a road sign. |
+| [Discrepancy](Discrepancy.md) | A reported discrepancy related to a traffic regulation or its electronic record. |
+| [Discrepancy Advice](DiscrepancyAdvice.md) | Advice to a receiver on how to behave when there is a known discrepancy related to the electronic record of a traffic regulation. |
+| [Discrepancy Advice Code](DiscrepancyAdviceCode.md) | A code advising a receiver how to behave when a known discrepancy exists for a traffic regulation. |
+| [Discrepancy Type Code](DiscrepancyTypeCode.md) | A code indicating the type of discrepancy reported for a traffic regulation or its associated traffic control device. |
+| [Distribution Priority Code](DistributionPriorityCode.md) | A code indicating the importance of distributing a traffic regulation to users when it is relevant. |
+| [Electronic Entry Status Code](ElectronicEntryStatusCode.md) | A code indicating the status of the electronic entry for a traffic regulation. |
 | [Enumerated Condition](EnumeratedCondition.md) | A condition that is based on an enumerated value in a known code list. |
 | [Fee Restriction Code](FeeRestrictionCode.md) | A code indicating the type of regulation that is associated with a fee schedule. |
 | [Fee Schedule](FeeSchedule.md) | A schedule of fees associated with a traffic regulation. |
@@ -92,13 +97,18 @@ A class to organize all classes defined in the Traffic Regulation topic area of 
 | [Permit Grantor Type Code](PermitGrantorTypeCode.md) | A code that indicates the type of grantor of the permit. |
 | [Permit Required Condition](PermitRequiredCondition.md) | A condition that is based on the possession of a permit. |
 | [Permit Type](PermitType.md) | A category of certificate that the grantor is able to issue to designate a grantee as a specific type of entity. |
+| [Precedence Code](PrecedenceCode.md) | A code indicating how a traffic regulation overrules other rules or constrains rules issued by lower-level jurisdictions. |
+| [Presentation Authority Level Code](PresentationAuthorityLevelCode.md) | A code that indicates the authority level of the presentation of the traffic regulation. |
+| [Provenance Material](ProvenanceMaterial.md) | Source material used by a translator when creating the electronic record of a traffic regulation. |
 | [Reason Code](ReasonCode.md) | A code indicating the reason for the traffic regulation order. |
 | [Registration Machine](RegistrationMachine.md) | A machine that is used to register the permit. |
 | [Regulation Category Code](RegulationCategoryCode.md) | A code used to identify a category of regulation. |
 | [Regulation Category Code List](RegulationCategoryCodeList.md) | A list of rule categories that are defined by an authority. |
 | [Regulation Context Code](RegulationContextCode.md) | A code indicating the context of a regulation that is associated with a code pair. |
+| [Regulation Precedence](RegulationPrecedence.md) | A statement of whether and how a traffic regulation overrules other rules or places limits on rules issued by lower-level jurisdictions. |
 | [Regulatory Scope Code](RegulatoryScopeCode.md) | A code indicating the regulatory scope of a rule maker role. |
 | [Required Supplemental Data](RequiredSupplementalData.md) | Data that a METR user system needs from a supplemental data provider to determine the current applicability of a regulation. |
+| [Responsible Organization Type Code](ResponsibleOrganizationTypeCode.md) | A code indicating the type of organization involved in translating or verifying an electronic traffic regulation. |
 | [Restriction Code](RestrictionCode.md) | A code indicating the specific type of restriction or requirements imposed by the regulation. |
 | [Road Surface Feature](RoadSurfaceFeature.md) | A traffic control device that changes the nature of the road surface, such as rumble strips or speed bumps. |
 | [Rule Maker Role](RuleMakerRole.md) | A Role that includes the responsibility for creating and maintaining rules of the road or regulations for a geographic and operational scope as defined by the parent jurisdictional entity. |
@@ -114,9 +124,12 @@ A class to organize all classes defined in the Traffic Regulation topic area of 
 | [Traffic Regulation Order](TrafficRegulationOrder.md) | A legally recognized document or publication issued to enact a specific traffic regulation or regulations by a competent authority. |
 | [Traffic Signal](TrafficSignal.md) | A traffic control device that is used to control traffic flow at intersections or pedestrian crossings using lights. |
 | [Traffic Signal Device](TrafficSignalDevice.md) | A device that is used to control traffic signals, including traffic lights and warning beacons. |
+| [Translation Responsibility](TranslationResponsibility.md) | The individual and organization responsible for translating a legal traffic regulation into an electronic record. |
 | [Tro Status Code](TroStatusCode.md) | A code indicating the lifecycle status of a traffic regulation order |
 | [Trustworthiness](Trustworthiness.md) | The trustworthiness of the supplemental data source. |
 | [Trustworthiness Code](TrustworthinessCode.md) | A code indicating the trustworthiness of the supplemental data source. |
+| [Verification Method Code](VerificationMethodCode.md) | A code indicating the type of verification performed on an electronic traffic regulation. |
+| [Verification Responsibility](VerificationResponsibility.md) | The individual and organization responsible for verifying an electronic traffic regulation, including the verification method used. |
 | [Versioned Condition](VersionedCondition.md) | A specific version of a condition that can be referenced by a ConditionReference. |
 | [Warning Beacon](WarningBeacon.md) | A device that is used to warn road users of potential hazards or to draw attention to specific conditions using lights or signals. |
 

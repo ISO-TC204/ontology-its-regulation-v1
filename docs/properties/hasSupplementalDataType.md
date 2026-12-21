@@ -30,3 +30,9 @@ The type of supplemental data required to interpret the current applicability of
 |-------|
 | [RequiredSupplementalData](../classes/RequiredSupplementalData.md) |
 
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-regulation-190 |
+

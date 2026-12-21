@@ -64,3 +64,9 @@ A distance or time horizon associated with a destination indicated on a road sig
 |----------|------------|
 | subClassOf | [RegulationThing](RegulationThing.md) |
 
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-regulation-183 |
+

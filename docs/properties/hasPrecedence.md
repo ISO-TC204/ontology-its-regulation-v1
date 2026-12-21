@@ -1,10 +1,10 @@
 ![Draft for review only](https://isotc204.org/assets/img/draft_for_review.svg)
 
-# hasLegalStatus
+# hasPrecedence
 
-A legal status associated with the traffic regulation.
+Indicates whether this regulation overrules other rules or places limits on rules issued by lower-level jurisdictions.
 
-**IRI**: `https://w3id.org/itsdata/regulation/v1/hasLegalStatus`
+**IRI**: `https://w3id.org/itsdata/regulation/v1/hasPrecedence`
 
 ## Domain includes
 
@@ -16,7 +16,7 @@ A legal status associated with the traffic regulation.
 
 | Class |
 |-------|
-| [LegalStatusCode](../classes/LegalStatusCode.md) |
+| [RegulationPrecedence](../classes/RegulationPrecedence.md) |
 
 ## Superordinate property
 
