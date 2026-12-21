@@ -6,7 +6,7 @@ The validity period for the condition.
 
 **IRI**: `https://w3id.org/itsdata/regulation/v1/validityByOrder`
 
-## Range
+## Range includes
 
 | Class |
 |-------|
@@ -23,6 +23,7 @@ The validity period for the condition.
 | Class |
 |-------|
 | [TrafficRegulationOrder](../classes/TrafficRegulationOrder.md) |
+| [TimeValidityCondition](../classes/TimeValidityCondition.md) |
 
 ## Other annotations
 

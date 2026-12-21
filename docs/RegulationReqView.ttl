@@ -557,10 +557,6 @@
 :roadSurfaceFeatureType a owl:ObjectProperty ;
     its-core:reqviewId "its-regulation-138" .
 
-# hasComponentSign
-:hasComponentSign a owl:ObjectProperty ;
-    its-core:reqviewId "its-regulation-139" .
-
 # trafficImpactLocation
 :trafficImpactLocation a owl:ObjectProperty ;
     its-core:reqviewId "its-regulation-140" .
@@ -600,4 +596,304 @@
 # RegulationCategoryCode
 :RegulationCategoryCode a owl:Class ;
     its-core:reqviewId "its-regulation-149" .
+
+# hasRegulationCategory
+:hasRegulationCategory a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-150" .
+
+# hasRegulation
+:hasRegulation a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-151" .
+
+# ThresholdRestrictionCode
+:ThresholdRestrictionCode a owl:Class ;
+    its-core:reqviewId "its-regulation-152" .
+
+# CompositeEnforcementMethod
+:CompositeEnforcementMethod a owl:Class ;
+    its-core:reqviewId "its-regulation-153" .
+
+# EnforcementMethod
+:EnforcementMethod a owl:Class ;
+    its-core:reqviewId "its-regulation-154" .
+
+# SuspectStatusCode
+:SuspectStatusCode a owl:Class ;
+    its-core:reqviewId "its-regulation-155" .
+
+# StandAloneRestrictionCode
+:StandAloneRestrictionCode a owl:Class ;
+    its-core:reqviewId "its-regulation-156" .
+
+# RequiredSupplementalData
+:RequiredSupplementalData a owl:Class ;
+    its-core:reqviewId "its-regulation-157" .
+
+# FinancialEnforcementMethod
+:FinancialEnforcementMethod a owl:Class ;
+    its-core:reqviewId "its-regulation-158" .
+
+# SignAttribute
+:SignAttribute a owl:Class ;
+    its-core:reqviewId "its-regulation-159" .
+
+# LegalStatusCode
+:LegalStatusCode a owl:Class ;
+    its-core:reqviewId "its-regulation-160" .
+
+# TowingEnforcementMethod
+:TowingEnforcementMethod a owl:Class ;
+    its-core:reqviewId "its-regulation-161" .
+
+# RegulationContextCode
+:RegulationContextCode a owl:Class ;
+    its-core:reqviewId "its-regulation-162" .
+
+# FeeRestrictionCode
+:FeeRestrictionCode a owl:Class ;
+    its-core:reqviewId "its-regulation-163" .
+
+# TrustworthinessCode
+:TrustworthinessCode a owl:Class ;
+    its-core:reqviewId "its-regulation-164" .
+
+# ImmobilizationEnforcementMethod
+:ImmobilizationEnforcementMethod a owl:Class ;
+    its-core:reqviewId "its-regulation-165" .
+
+# Trustworthiness
+:Trustworthiness a owl:Class ;
+    its-core:reqviewId "its-regulation-166" .
+
+# SupplementalDataTypeCode
+:SupplementalDataTypeCode a owl:Class ;
+    its-core:reqviewId "its-regulation-167" .
+
+# DrivingRecordEnforcementMethod
+:DrivingRecordEnforcementMethod a owl:Class ;
+    its-core:reqviewId "its-regulation-168" .
+
+# hasTrustworthiness
+:hasTrustworthiness a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-169" .
+
+# hasOverallTrustworthiness
+:hasOverallTrustworthiness a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-170" .
+
+# hasContext
+:hasContext a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-171" .
+
+# hasFeeSchedule
+:hasFeeSchedule a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-172" .
+
+# hasThreshold
+:hasThreshold a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-173" .
+
+# hasRestriction
+:hasRestriction a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-174" .
+
+# hasComponentSign
+:hasComponentSign a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-176" .
+
+# hasInceptionDate
+:hasInceptionDate a owl:DatatypeProperty ;
+    its-core:reqviewId "its-regulation-177" .
+
+# hasTerminationDate
+:hasTerminationDate a owl:DatatypeProperty ;
+    its-core:reqviewId "its-regulation-178" .
+
+# hasTextualRestriction
+:hasTextualRestriction a owl:DatatypeProperty ;
+    its-core:reqviewId "its-regulation-179" .
+
+# isSuspect
+:isSuspect a owl:DatatypeProperty ;
+    its-core:reqviewId "its-regulation-180" .
+
+# DestinationRoad
+:DestinationRoad a owl:Class ;
+    its-core:reqviewId "its-regulation-181" .
+
+# DestinationPlace
+:DestinationPlace a owl:Class ;
+    its-core:reqviewId "its-regulation-182" .
+
+# Horizon
+:Horizon a owl:Class ;
+    its-core:reqviewId "its-regulation-183" .
+
+# FeeSchedule
+:FeeSchedule a owl:Class ;
+    its-core:reqviewId "its-regulation-184" .
+
+# PermitFee
+:PermitFee a owl:Class ;
+    its-core:reqviewId "its-regulation-185" .
+
+# OrdinalDirectionCode
+:OrdinalDirectionCode a owl:Class ;
+    its-core:reqviewId "its-regulation-186" .
+
+# hasEnforcementMethod
+:hasEnforcementMethod a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-187" .
+
+# authorityOfElectronicRecord
+:authorityOfElectronicRecord a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-188" .
+
+# hasSupplementalDataSource
+:hasSupplementalDataSource a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-189" .
+
+# hasSupplementalDataType
+:hasSupplementalDataType a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-190" .
+
+# requiresSupplementalData
+:requiresSupplementalData a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-191" .
+
+# PresentationAuthorityLevelCode
+:PresentationAuthorityLevelCode a owl:Class ;
+    its-core:reqviewId "its-regulation-192" .
+
+# DiscrepancyTypeCode
+:DiscrepancyTypeCode a owl:Class ;
+    its-core:reqviewId "its-regulation-193" .
+
+# ProvenanceMaterial
+:ProvenanceMaterial a owl:Class ;
+    its-core:reqviewId "its-regulation-194" .
+
+# Discrepancy
+:Discrepancy a owl:Class ;
+    its-core:reqviewId "its-regulation-195" .
+
+# VerificationMethodCode
+:VerificationMethodCode a owl:Class ;
+    its-core:reqviewId "its-regulation-196" .
+
+# PrecedenceCode
+:PrecedenceCode a owl:Class ;
+    its-core:reqviewId "its-regulation-197" .
+
+# ElectronicEntryStatusCode
+:ElectronicEntryStatusCode a owl:Class ;
+    its-core:reqviewId "its-regulation-198" .
+
+# RegulationPrecedence
+:RegulationPrecedence a owl:Class ;
+    its-core:reqviewId "its-regulation-199" .
+
+# DiscrepancyAdviceCode
+:DiscrepancyAdviceCode a owl:Class ;
+    its-core:reqviewId "its-regulation-200" .
+
+# DiscrepancyAdvice
+:DiscrepancyAdvice a owl:Class ;
+    its-core:reqviewId "its-regulation-201" .
+
+# TranslationResponsibility
+:TranslationResponsibility a owl:Class ;
+    its-core:reqviewId "its-regulation-202" .
+
+# VerificationResponsibility
+:VerificationResponsibility a owl:Class ;
+    its-core:reqviewId "its-regulation-203" .
+
+# DistributionPriorityCode
+:DistributionPriorityCode a owl:Class ;
+    its-core:reqviewId "its-regulation-204" .
+
+# ResponsibleOrganizationTypeCode
+:ResponsibleOrganizationTypeCode a owl:Class ;
+    its-core:reqviewId "its-regulation-205" .
+
+# hasRuleMaker
+:hasRuleMaker a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-206" .
+
+# discrepancyAdvice
+:discrepancyAdvice a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-207" .
+
+# discrepancyAdviceCode
+:discrepancyAdviceCode a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-208" .
+
+# discrepancyType
+:discrepancyType a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-209" .
+
+# hasDiscrepancy
+:hasDiscrepancy a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-210" .
+
+# hasEntryStatus
+:hasEntryStatus a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-211" .
+
+# hasPrecedence
+:hasPrecedence a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-212" .
+
+# hasPriority
+:hasPriority a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-213" .
+
+# hasProvenance
+:hasProvenance a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-214" .
+
+# organizationType
+:organizationType a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-215" .
+
+# precedenceCode
+:precedenceCode a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-216" .
+
+# responsibleIndividual
+:responsibleIndividual a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-217" .
+
+# responsibleOrganization
+:responsibleOrganization a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-218" .
+
+# translatedBy
+:translatedBy a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-219" .
+
+# verificationMethod
+:verificationMethod a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-220" .
+
+# verifiedBy
+:verifiedBy a owl:ObjectProperty ;
+    its-core:reqviewId "its-regulation-221" .
+
+# discrepancyAdviceText
+:discrepancyAdviceText a owl:DatatypeProperty ;
+    its-core:reqviewId "its-regulation-222" .
+
+# endOfFreshness
+:endOfFreshness a owl:DatatypeProperty ;
+    its-core:reqviewId "its-regulation-223" .
+
+# lastUpdated
+:lastUpdated a owl:DatatypeProperty ;
+    its-core:reqviewId "its-regulation-224" .
+
+# precedenceText
+:precedenceText a owl:DatatypeProperty ;
+    its-core:reqviewId "its-regulation-225" .
 

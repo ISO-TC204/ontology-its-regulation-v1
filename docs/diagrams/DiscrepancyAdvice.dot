@@ -1,0 +1,26 @@
+// Diagram for DiscrepancyAdvice
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=11]
+	{
+		rank=source
+		RegulationThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">RegulationThing</TD></TR></TABLE>> URL="../RegulationThing" margin=0]
+	}
+	DiscrepancyAdvice [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">DiscrepancyAdvice</TD></TR><TR><TD ALIGN="LEFT">discrepancyAdviceText : rdf:langString [0..*]¹</TD></TR></TABLE>> URL="../DiscrepancyAdvice" margin=0]
+	{
+		rank=max
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+		DiscrepancyAdviceCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">DiscrepancyAdviceCode</TD></TR></TABLE>> URL="../DiscrepancyAdviceCode" margin=0]
+	}
+	DiscrepancyAdvice -> RegulationThing [arrowhead=onormal style=solid]
+	DiscrepancyAdvice -> Invis [style=invis]
+	Invis -> DiscrepancyAdviceCode [style=invis]
+	DiscrepancyAdviceCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">DiscrepancyAdviceCode</TD></TR></TABLE>> URL="../DiscrepancyAdviceCode" margin=0]
+	DiscrepancyAdvice -> DiscrepancyAdviceCode [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">discrepancyAdviceCode</TD></TR><TR><TD ALIGN="CENTER">0..1</TD></TR></TABLE>> arrowhead=normal style=solid]
+	DiscrepancyAdvice_uniqueLang_note [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD ALIGN="LEFT"><I>¹ Limited to one rdf:langString value per language</I></TD></TR></TABLE>> margin=0]
+	DiscrepancyAdviceCode -> DiscrepancyAdvice_uniqueLang_note [style=invis]
+}

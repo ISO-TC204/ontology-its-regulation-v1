@@ -1,0 +1,36 @@
+// Diagram for VerificationResponsibility
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=11]
+	{
+		rank=source
+		RegulationThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">RegulationThing</TD></TR></TABLE>> URL="../RegulationThing" margin=0]
+	}
+	VerificationResponsibility [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">VerificationResponsibility</TD></TR></TABLE>> URL="../VerificationResponsibility" margin=0]
+	{
+		rank=max
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+		cdm2_Organization [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">cdm2:Organization</TD></TR></TABLE>> URL="https://w3id.org/citydata/part2/v1/Organization" margin=0]
+		cdm2_Person [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">cdm2:Person</TD></TR></TABLE>> URL="https://w3id.org/citydata/part2/v1/Person" margin=0]
+		ResponsibleOrganizationTypeCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">ResponsibleOrganizationTypeCode</TD></TR></TABLE>> URL="../ResponsibleOrganizationTypeCode" margin=0]
+		VerificationMethodCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">VerificationMethodCode</TD></TR></TABLE>> URL="../VerificationMethodCode" margin=0]
+	}
+	VerificationResponsibility -> RegulationThing [arrowhead=onormal style=solid]
+	VerificationResponsibility -> Invis [style=invis]
+	Invis -> cdm2_Organization [style=invis]
+	cdm2_Organization -> cdm2_Person [style=invis]
+	cdm2_Person -> ResponsibleOrganizationTypeCode [style=invis]
+	ResponsibleOrganizationTypeCode -> VerificationMethodCode [style=invis]
+	cdm2_Person [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">cdm2:Person</TD></TR></TABLE>> URL="https://w3id.org/citydata/part2/v1/Person" margin=0]
+	VerificationResponsibility -> cdm2_Person [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">responsibleIndividual</TD></TR><TR><TD ALIGN="CENTER">0..1</TD></TR></TABLE>> arrowhead=normal style=solid]
+	cdm2_Organization [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">cdm2:Organization</TD></TR></TABLE>> URL="https://w3id.org/citydata/part2/v1/Organization" margin=0]
+	VerificationResponsibility -> cdm2_Organization [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">responsibleOrganization</TD></TR><TR><TD ALIGN="CENTER">1</TD></TR></TABLE>> arrowhead=normal style=solid]
+	ResponsibleOrganizationTypeCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">ResponsibleOrganizationTypeCode</TD></TR></TABLE>> URL="../ResponsibleOrganizationTypeCode" margin=0]
+	VerificationResponsibility -> ResponsibleOrganizationTypeCode [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">organizationType</TD></TR><TR><TD ALIGN="CENTER">0..1</TD></TR></TABLE>> arrowhead=normal style=solid]
+	VerificationMethodCode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">VerificationMethodCode</TD></TR></TABLE>> URL="../VerificationMethodCode" margin=0]
+	VerificationResponsibility -> VerificationMethodCode [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">verificationMethod</TD></TR><TR><TD ALIGN="CENTER">1</TD></TR></TABLE>> arrowhead=normal style=solid]
+}

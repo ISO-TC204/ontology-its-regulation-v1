@@ -17,6 +17,7 @@
     owl:imports                   :CorePattern ;
     owl:imports                   :ConditionPattern ;
     owl:imports                   :ConditionVehicleAlignment ;
+    owl:imports                   :FacilityJurisdictionPattern ;
     owl:imports                   :PermitPattern ;
     owl:imports                   :TrafficRegulationPattern ;
     owl:versionIRI                <https://w3id.org/itsdata/regulation/v1/0.0.3-alpha.3> ;

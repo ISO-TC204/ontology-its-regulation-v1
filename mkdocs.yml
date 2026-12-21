@@ -25,6 +25,7 @@ nav:
       - Measurable Condition: classes/MeasurableCondition.md
       - Measurable Condition Code: classes/MeasurableConditionCode.md
       - Permit Required Condition: classes/PermitRequiredCondition.md
+      - Presentation Authority Level Code: classes/PresentationAuthorityLevelCode.md
       - Road Type Code: classes/RoadTypeCode.md
       - Standing Or Parking Category Code: classes/StandingOrParkingCategoryCode.md
       - Time Validity Condition: classes/TimeValidityCondition.md
@@ -75,6 +76,10 @@ nav:
       - Financial Enforcement Method: classes/FinancialEnforcementMethod.md
       - Immobilization Enforcement Method: classes/ImmobilizationEnforcementMethod.md
       - Towing Enforcement Method: classes/TowingEnforcementMethod.md
+  - Facility Jurisdiction Pattern:
+    - Facility Jurisdiction Pattern Overview: classes/FacilityJurisdictionPattern.md
+    - Properties:
+      - hasRuleMaker: properties/hasRuleMaker.md
   - Permit Pattern:
     - Permit Pattern Overview: classes/PermitPattern.md
     - Classes:
@@ -82,6 +87,7 @@ nav:
       - Permit Application Information: classes/PermitApplicationInformation.md
       - Permit Designation Code: classes/PermitDesignationCode.md
       - Permit Display Type Code: classes/PermitDisplayTypeCode.md
+      - Permit Fee: classes/PermitFee.md
       - Permit Grantee Type Code: classes/PermitGranteeTypeCode.md
       - Permit Grantor Type Code: classes/PermitGrantorTypeCode.md
       - Permit Type: classes/PermitType.md
@@ -120,7 +126,11 @@ nav:
       - Channelization Device: classes/ChannelizationDevice.md
       - Channelization Type Code: classes/ChannelizationTypeCode.md
       - Destination Info: classes/DestinationInfo.md
+      - Destination Place: classes/DestinationPlace.md
+      - Destination Road: classes/DestinationRoad.md
+      - Horizon: classes/Horizon.md
       - International Sign: classes/InternationalSign.md
+      - Ordinal Direction Code: classes/OrdinalDirectionCode.md
       - Pavement Marking: classes/PavementMarking.md
       - Pavement Marking Type Code: classes/PavementMarkingTypeCode.md
       - Road Surface Feature: classes/RoadSurfaceFeature.md
@@ -144,7 +154,6 @@ nav:
       - divergeName: properties/divergeName.md
       - divergeRoute: properties/divergeRoute.md
       - hasComponentSign: properties/hasComponentSign.md
-      - hasDetails: properties/hasDetails.md
       - image: properties/image.md
       - nationalSignId: properties/nationalSignId.md
       - pavementMarkingType: properties/pavementMarkingType.md
@@ -154,18 +163,28 @@ nav:
   - Traffic Regulation Pattern:
     - Traffic Regulation Pattern Overview: classes/TrafficRegulationPattern.md
     - Classes:
-      - Activation Status Code: classes/ActivationStatusCode.md
       - Coded Pair Regulation: classes/CodedPairRegulation.md
       - Coded Regulation: classes/CodedRegulation.md
       - Coded Regulation With Fee: classes/CodedRegulationWithFee.md
       - Coded Regulation With Threshold: classes/CodedRegulationWithThreshold.md
+      - Discrepancy: classes/Discrepancy.md
+      - Discrepancy Advice: classes/DiscrepancyAdvice.md
+      - Discrepancy Advice Code: classes/DiscrepancyAdviceCode.md
+      - Discrepancy Type Code: classes/DiscrepancyTypeCode.md
+      - Distribution Priority Code: classes/DistributionPriorityCode.md
+      - Electronic Entry Status Code: classes/ElectronicEntryStatusCode.md
       - Fee Restriction Code: classes/FeeRestrictionCode.md
+      - Fee Schedule: classes/FeeSchedule.md
+      - Precedence Code: classes/PrecedenceCode.md
+      - Provenance Material: classes/ProvenanceMaterial.md
       - Reason Code: classes/ReasonCode.md
       - Regulation Category Code: classes/RegulationCategoryCode.md
       - Regulation Category Code List: classes/RegulationCategoryCodeList.md
       - Regulation Context Code: classes/RegulationContextCode.md
+      - Regulation Precedence: classes/RegulationPrecedence.md
       - Regulatory Scope Code: classes/RegulatoryScopeCode.md
       - Required Supplemental Data: classes/RequiredSupplementalData.md
+      - Responsible Organization Type Code: classes/ResponsibleOrganizationTypeCode.md
       - Restriction Code: classes/RestrictionCode.md
       - Rule Maker Role: classes/RuleMakerRole.md
       - Stand Alone Restriction Code: classes/StandAloneRestrictionCode.md
@@ -175,28 +194,55 @@ nav:
       - Threshold Restriction Code: classes/ThresholdRestrictionCode.md
       - Traffic Regulation: classes/TrafficRegulation.md
       - Traffic Regulation Order: classes/TrafficRegulationOrder.md
+      - Translation Responsibility: classes/TranslationResponsibility.md
       - Tro Status Code: classes/TroStatusCode.md
       - Trustworthiness: classes/Trustworthiness.md
       - Trustworthiness Code: classes/TrustworthinessCode.md
+      - Verification Method Code: classes/VerificationMethodCode.md
+      - Verification Responsibility: classes/VerificationResponsibility.md
     - Properties:
       - associatedTrafficControlDevice: properties/associatedTrafficControlDevice.md
+      - authorityOfElectronicRecord: properties/authorityOfElectronicRecord.md
       - authorizingTrafficRegulation: properties/authorizingTrafficRegulation.md
-      - hasActivationStatus: properties/hasActivationStatus.md
+      - discrepancyAdvice: properties/discrepancyAdvice.md
+      - discrepancyAdviceCode: properties/discrepancyAdviceCode.md
+      - discrepancyAdviceText: properties/discrepancyAdviceText.md
+      - discrepancyType: properties/discrepancyType.md
+      - endOfFreshness: properties/endOfFreshness.md
       - hasAssociatedRestriction: properties/hasAssociatedRestriction.md
       - hasContext: properties/hasContext.md
+      - hasDiscrepancy: properties/hasDiscrepancy.md
+      - hasEnforcementMethod: properties/hasEnforcementMethod.md
+      - hasEntryStatus: properties/hasEntryStatus.md
       - hasFeeSchedule: properties/hasFeeSchedule.md
       - hasInceptionDate: properties/hasInceptionDate.md
       - hasOverallTrustworthiness: properties/hasOverallTrustworthiness.md
       - hasPermitType: properties/hasPermitType.md
+      - hasPrecedence: properties/hasPrecedence.md
+      - hasPriority: properties/hasPriority.md
+      - hasProvenance: properties/hasProvenance.md
+      - hasRegulation: properties/hasRegulation.md
       - hasRegulationCategory: properties/hasRegulationCategory.md
       - hasRestriction: properties/hasRestriction.md
+      - hasSupplementalDataSource: properties/hasSupplementalDataSource.md
+      - hasSupplementalDataType: properties/hasSupplementalDataType.md
       - hasTerminationDate: properties/hasTerminationDate.md
       - hasTextualRestriction: properties/hasTextualRestriction.md
       - hasThreshold: properties/hasThreshold.md
       - hasTrustworthiness: properties/hasTrustworthiness.md
       - issuedTro: properties/issuedTro.md
       - isSuspect: properties/isSuspect.md
+      - lastUpdated: properties/lastUpdated.md
       - memberTrafficRegulation: properties/memberTrafficRegulation.md
+      - organizationType: properties/organizationType.md
+      - precedenceCode: properties/precedenceCode.md
+      - precedenceText: properties/precedenceText.md
       - reasonCode: properties/reasonCode.md
       - regulatoryScope: properties/regulatoryScope.md
+      - requiresSupplementalData: properties/requiresSupplementalData.md
+      - responsibleIndividual: properties/responsibleIndividual.md
+      - responsibleOrganization: properties/responsibleOrganization.md
+      - translatedBy: properties/translatedBy.md
       - troStatus: properties/troStatus.md
+      - verificationMethod: properties/verificationMethod.md
+      - verifiedBy: properties/verifiedBy.md

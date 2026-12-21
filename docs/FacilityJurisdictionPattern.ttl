@@ -1,0 +1,62 @@
+@prefix : <https://w3id.org/itsdata/regulation/v1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix cdm2: <https://w3id.org/citydata/part2/v1/> .
+@prefix its-core: <https://w3id.org/itsdata/core/v1/> .
+
+:FacilityJurisdictionPattern
+    rdf:type                      owl:Ontology ;
+    dcterms:creator               "Kenneth Vaughn" ;
+    dcterms:license               <http://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified              "2026-11-20T22:30:00Z"^^xsd:dateTime ;
+    dcterms:title                 "Facility–Jurisdiction Pattern"@en ;
+    its-core:draft                true ;
+    owl:imports                   :TrafficRegulationPattern ;
+    owl:imports                   cdm2: ;
+    owl:imports                   its-core: ;
+    skos:definition               "ITS extension that associates CDM Facility instances with their containing JurisdictionalArea and relates each JurisdictionalArea to the RuleMakerRole(s) authorized to create regulations for that jurisdiction."@en ;
+    vann:preferredNamespacePrefix "its-regulation" ;
+    vann:preferredNamespaceUri    "https://w3id.org/itsdata/regulation/v1/" .
+
+# ================================================
+#                 Class extensions
+# ================================================
+
+# CDM Facility remains defined in citydata part 2; this module only adds
+# the ITS regulatory requirement to report containing jurisdiction.
+cdm2:Facility
+    rdfs:subClassOf [
+        rdf:type                    owl:Restriction ;
+        owl:onProperty              its-core:hasJurisdiction ;
+        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass                 cdm2:JurisdictionalArea ;
+    ] ;
+    skos:editorsNote "ITS regulation extension: a Facility must identify at least one containing JurisdictionalArea so regulatory authority for the facility can be determined via that area's rule makers."@en .
+
+# Align RuleMakerRole with the same core jurisdiction property used by Facility.
+:RuleMakerRole
+    rdfs:subClassOf [
+        rdf:type                    owl:Restriction ;
+        owl:onProperty              its-core:hasJurisdiction ;
+        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass                 cdm2:JurisdictionalArea ;
+    ] ;
+    skos:editorsNote "ITS regulation extension: RuleMakerRole.hasJurisdiction identifies the JurisdictionalArea(s) for which the role may create and maintain regulations."@en .
+
+# ================================================
+#                 Object properties
+# ================================================
+
+:hasRuleMaker
+    rdf:type             owl:ObjectProperty ;
+    rdfs:subPropertyOf   :RegulationObjectProperty ;
+    schema:domainIncludes cdm2:JurisdictionalArea ;
+    schema:rangeIncludes :RuleMakerRole ;
+    skos:definition      "A RuleMakerRole authorized to create and maintain regulations for this JurisdictionalArea."@en ;
+    skos:editorsNote     "Navigational inverse of RuleMakerRole --its-core:hasJurisdiction--> JurisdictionalArea. Not declared as owl:inverseOf its-core:hasJurisdiction because that core property is also used by other classes (for example Facility)."@en .

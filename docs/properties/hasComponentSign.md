@@ -34,5 +34,5 @@ An ordered supplemental sign of the international sign; the first is the main si
 
 | Property | Value |
 |----------|-------|
-| ReqView ID | its-regulation-139 |
+| ReqView ID | its-regulation-176 |
 
